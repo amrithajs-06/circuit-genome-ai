@@ -2,16 +2,10 @@ services:
   - type: web
     name: circuit-genome-ai
     runtime: node
-    plan: starter            # persistent disk needs a paid plan; use "free" to just test (data resets)
+    plan: free
     buildCommand: npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: JWT_SECRET
         generateValue: true
-      - key: DATA_DIR
-        value: /var/data
-    disk:
-      name: data
-      mountPath: /var/data
-      sizeGB: 1
