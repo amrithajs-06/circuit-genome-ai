@@ -116,3 +116,15 @@ queries and the rest of the app keeps working unchanged.
 - Frontend: React, React Router, Tailwind CSS, Chart.js (radar chart)
 - Backend: Node.js, Express, JWT auth (bcryptjs + jsonwebtoken), PDFKit for reports
 - Storage: JSON files by default (MVP), Mongoose/MongoDB-ready architecture
+
+## 7. One-click production deploy (Render)
+
+The server also serves the built frontend, so the whole app runs as a single service/URL.
+
+1. Push this repo to GitHub.
+2. On https://render.com → **New → Blueprint** → select the repo (it reads `render.yaml`).
+3. Deploy. Your permanent link will be `https://circuit-genome-ai.onrender.com` (or similar).
+
+`render.yaml` uses a 1 GB persistent disk (paid "starter" plan) so user accounts and projects
+survive restarts. For free testing, change `plan: starter` to `free` and delete the `disk:` block
+(data then resets on each redeploy/sleep).

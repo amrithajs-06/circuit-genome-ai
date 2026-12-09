@@ -1,6 +1,8 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
+const fs = require("fs");
 
 const authRoutes = require("./routes/auth");
 const projectRoutes = require("./routes/projects");
@@ -15,6 +17,13 @@ app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "circuit
 
 app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
+
+// Serve the built React frontend (frontend/dist) from the same server in production
+const distDir = path.join(__dirname, "..", "frontend", "dist");
+if (fs.existsSync(distDir)) {
+  app.use(express.static(distDir));
+  app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(distDir, "index.html")));
+}
 
 app.use((req, res) => res.status(404).json({ message: "Route not found." }));
 

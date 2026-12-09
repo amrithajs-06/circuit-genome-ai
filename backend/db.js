@@ -4,7 +4,8 @@
 const fs = require("fs");
 const path = require("path");
 
-const DATA_DIR = path.join(__dirname, "data");
+// Set DATA_DIR to a persistent disk path in production (e.g. /var/data)
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const USERS_FILE = path.join(DATA_DIR, "users.json");
 const PROJECTS_FILE = path.join(DATA_DIR, "projects.json");
 
